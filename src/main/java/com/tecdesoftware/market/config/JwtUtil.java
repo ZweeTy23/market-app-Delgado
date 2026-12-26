@@ -13,7 +13,8 @@ import java.util.Date;
 public class JwtUtil {
 
     // Clave secreta usada para firmar digitalmente los tokens
-    private final String SECRET_KEY = "eO0jhFz67uKp8Wx93jsLP!4oMr9qBfAQ";
+    @org.springframework.beans.factory.annotation.Value("${app.jwt.secret}")
+    private String SECRET_KEY;
 
     // Genera un token válido por 3 minutos con el correo del usuario como 'subject'
     public String generateToken(String correo) {
